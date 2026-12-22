@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Regali Natale</title>
+<style>
+:root{color-scheme:light;--cream:#fffaf0;--gold:#e4b760;--green:#164b3c;--red:#a9283e;--ink:#163c34}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px;overflow-x:hidden;color:var(--ink);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 10%,#295c4e 0%,#153d34 43%,#0a2724 100%);isolation:isolate}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 12% 18%,#eac57265 0 2px,transparent 3px),radial-gradient(circle at 85% 13%,#eed29299 0 2px,transparent 3px),radial-gradient(circle at 85% 81%,#eac57255 0 2px,transparent 3px);background-size:140px 166px,220px 200px,178px 170px;pointer-events:none}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.flake{position:absolute;top:-18px;border-radius:100%;background:#fff;opacity:var(--opacity);width:var(--size);height:var(--size);animation:fall var(--time) linear infinite;animation-delay:var(--delay)}
+@keyframes fall{to{transform:translate(45px,calc(100vh + 36px));}}
+.card{position:relative;width:min(100%,520px);padding:clamp(28px,6vw,48px);text-align:center;background:var(--cream);border-radius:26px;border:1px solid #fff3d4;box-shadow:0 25px 70px #071e1c80;outline:1px solid #e6bf6850;outline-offset:-10px}
+.card.wide{width:min(100%,790px)}
+.rule{display:flex;align-items:center;justify-content:center;gap:12px;color:#98702d;font-size:15px;margin:15px auto 23px}.rule::before,.rule::after{content:'';width:48px;height:1px;background:#d7b66c}
+h1,h2{font-weight:500;line-height:1.04;letter-spacing:-.04em;margin:0}h1{font-size:clamp(40px,8vw,63px)}h2{font-size:clamp(32px,6vw,46px)}
+h1 em{font-weight:500;color:var(--red)}
+p{font:400 16px/1.6 system-ui,sans-serif;color:#597169;margin:16px 0 26px}
+button{font:600 15px/1.2 system-ui,sans-serif;cursor:pointer;border:0;border-radius:100px;transition:transform .2s,box-shadow .2s}
+button:focus-visible{outline:3px solid #bd8c38;outline-offset:4px}
+.primary{padding:16px 26px;color:white;background:var(--red);box-shadow:0 7px 18px #a9283e35}
+.primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px #a9283e4d}
+.primary:active{transform:translateY(1px)}
+.tree{position:relative;width:128px;height:130px;margin:10px auto 24px;filter:drop-shadow(0 10px 12px #194b3225)}
+.star{position:absolute;left:48px;top:-4px;color:#d4a23e;font-size:42px;z-index:4}
+.branch{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid var(--c);top:var(--y)}
+.trunk{position:absolute;left:57px;bottom:0;width:14px;height:20px;background:#8b552f;border-radius:2px;z-index:-1}
+.ornament{position:absolute;z-index:5;width:9px;height:9px;border-radius:100%;background:var(--color);top:var(--y);left:var(--x);box-shadow:0 0 6px #fff3b7aa}
+.gifts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:24px 0}
+.gift{position:relative;display:grid;place-items:center;min-height:280px;background:#f4ecdf;border:1px solid #dfcfad;border-radius:20px;overflow:hidden}
+.unwrap{display:grid;place-items:center;align-content:center;gap:28px;width:100%;height:100%;min-height:280px;border-radius:0;color:#31584a;background:transparent;padding:25px 10px}
+.unwrap:hover .present{transform:rotate(-4deg) translateY(-4px)}
+.present{position:relative;width:145px;height:115px;margin-top:25px;transition:transform .35s ease;filter:drop-shadow(0 10px 8px #42332625);--box:#a9283e;--shadow:#831b2d;--ribbon:#e9c16d}
+.gift:nth-child(2) .present{--box:#28664f;--shadow:#164b3c}
+.box{position:absolute;inset:17px 8px 0;background:linear-gradient(115deg,var(--box),var(--shadow));border-radius:5px}
+.lid{position:absolute;z-index:1;left:0;right:0;top:7px;height:26px;border-radius:5px;background:var(--box);box-shadow:0 4px 8px #0002}
+.ribbon{position:absolute;z-index:2;left:calc(50% - 13px);top:7px;bottom:0;width:26px;background:linear-gradient(90deg,#d9a646,var(--ribbon),#f5d992)}
+.bow{position:absolute;left:50%;top:-11px;width:30px;height:22px;border:6px solid var(--ribbon);border-radius:55% 65% 12% 65%;transform-origin:right bottom;transform:translateX(-100%) rotate(18deg)}
+.bow.right{transform-origin:left bottom;transform:rotate(-18deg);border-radius:65% 55% 65% 12%}
+.knot{position:absolute;left:calc(50% - 9px);top:0;width:18px;height:15px;border-radius:5px;background:var(--ribbon);z-index:3}
+.product{display:block;width:100%;height:280px;object-fit:contain;background:white;padding:10px;animation:reveal .55s cubic-bezier(.16,1,.3,1) both}
+@keyframes reveal{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+.celebrate{position:absolute;pointer-events:none;inset:0;z-index:3;overflow:hidden}
+.spark{position:absolute;top:50%;left:50%;width:7px;height:7px;border-radius:2px;background:var(--color);animation:burst .8s ease-out both}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
+.back{padding:10px;background:transparent;color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.signature{color:var(--red);font-size:24px;margin-top:24px}.message{margin:18px 0 8px;color:var(--red);font:500 24px Georgia,serif}
+@media(max-width:520px){body{padding:16px}.card{padding:29px 20px}.gifts{gap:10px}.gift,.unwrap{min-height:220px}.unwrap{gap:19px;padding:20px 4px;font-size:13px}.present{width:105px;height:88px}.product{height:220px;padding:5px}.ribbon{width:20px;left:calc(50% - 10px)}.bow{width:25px}.gifts{margin:20px 0}}
+@media(max-width:350px){.gifts{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition:none!important}.snow{display:none}}
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true"></div>
+<main class="card" id="card">
+<section id="intro">
+<div class="tree" aria-hidden="true">
+<span class="star">★</span><span class="trunk"></span>
+<span class="branch" style="--w:27px;--h:39px;--y:24px;--c:#418567"></span>
+<span class="branch" style="--w:43px;--h:48px;--y:47px;--c:#286748"></span>
+<span class="branch" style="--w:61px;--h:59px;--y:67px;--c:#16523c"></span>
+<span class="ornament" style="--x:61px;--y:43px;--color:#bc344a"></span><span class="ornament" style="--x:43px;--y:73px;--color:#e8c66c"></span><span class="ornament" style="--x:80px;--y:78px;--color:#bd3449"></span><span class="ornament" style="--x:32px;--y:105px;--color:#bc344a"></span><span class="ornament" style="--x:62px;--y:104px;--color:#e8c66c"></span><span class="ornament" style="--x:95px;--y:107px;--color:#fff3cd"></span>
+</div>
+<div class="rule" aria-hidden="true">✦</div>
+<h1>Ecco i tuoi regali di <em>Natale!</em></h1>
+<p>Due piccole sorprese, scelte con amore.</p>
+<button class="primary" id="start">Scopri i tuoi regali 🎁</button>
+<div class="signature" aria-hidden="true">♥</div>
+</section>
+<section id="surprises" hidden>
+<div class="rule" aria-hidden="true">✦</div>
+<h2 tabindex="-1" id="gifts-title">Scarta i tuoi regali</h2>
+<p>Tocca ciascun pacchetto per scoprire la sorpresa.</p>
+<div class="gifts">
+<div class="gift"><button class="unwrap" aria-label="Scarta il primo regalo">
+<span class="present" aria-hidden="true"><span class="bow"></span><span class="bow right"></span><span class="knot"></span><span class="box"></span><span class="lid"></span><span class="ribbon"></span></span><span>Scarta il regalo</span>
+</button><img class="product" hidden alt="Foto del primo regalo" data-src="https://media.cecotec.cloud/01534/proclean-5010-inox_1.png" data-fallback="https://kasmani.es/fotos/microondas_cecotec_proclean_5010_inox_20_litros_700w_1.jpg"><div class="celebrate" aria-hidden="true"></div></div>
+<div class="gift"><button class="unwrap" aria-label="Scarta il secondo regalo">
+<span class="present" aria-hidden="true"><span class="bow"></span><span class="bow right"></span><span class="knot"></span><span class="box"></span><span class="lid"></span><span class="ribbon"></span></span><span>Scarta il regalo</span>
+</button><img class="product" hidden alt="Foto del secondo regalo" data-src="https://images.asos-media.com/products/under-armour-top-senza-maniche-motion-marrone/211087596-1-brown?$n_640w$&amp;wid=513&amp;fit=constrain" data-fallback="https://images.asos-media.com/products/under-armour-top-senza-maniche-motion-marrone/211087596-2?$n_640w$&amp;wid=513&amp;fit=constrain"><div class="celebrate" aria-hidden="true"></div></div>
+</div>
+<p class="message" id="message" aria-live="polite" hidden>Buon Natale, amore mio! ❤️</p>
+<button class="back" id="back">Torna all'inizio</button>
+</section>
+</main>
+<script>
+const qs=s=>document.querySelector(s), card=qs('#card'), intro=qs('#intro'), surprises=qs('#surprises'), message=qs('#message');
+const gifts=[...document.querySelectorAll('.gift')];
+let opened=0;
+function burst(container){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ for(let i=0;i<26;i++){const spark=document.createElement('span'),a=i*Math.PI*2/26,d=80+Math.random()*100;spark.className='spark';spark.style.setProperty('--x',Math.cos(a)*d+'px');spark.style.setProperty('--y',Math.sin(a)*d+'px');spark.style.setProperty('--color',['#e7bd60','#a9283e','#438b68','#fff7db'][i%4]);container.append(spark);spark.addEventListener('animationend',()=>spark.remove(),{once:true})}
+}
+qs('#start').onclick=()=>{intro.hidden=true;surprises.hidden=false;card.classList.add('wide');qs('#gifts-title').focus()};
+gifts.forEach(g=>{const btn=g.querySelector('button'),img=g.querySelector('img');btn.onclick=()=>{btn.hidden=true;img.hidden=false;if(!img.src){img.addEventListener('error',()=>{if(img.src!==img.dataset.fallback){img.src=img.dataset.fallback}},{once:true});img.src=img.dataset.src}opened++;burst(g.querySelector('.celebrate'));if(opened===gifts.length){message.hidden=false;qs('#back').focus()}}});
+qs('#back').onclick=()=>{gifts.forEach(g=>{g.querySelector('button').hidden=false;g.querySelector('img').hidden=true;g.querySelector('.celebrate').replaceChildren()});opened=0;message.hidden=true;surprises.hidden=true;intro.hidden=false;card.classList.remove('wide');qs('#start').focus()};
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){for(let i=0;i<34;i++){const f=document.createElement('i');f.className='flake';f.style.left=Math.random()*100+'%';f.style.setProperty('--size',(2+Math.random()*4)+'px');f.style.setProperty('--opacity',.2+Math.random()*.6);f.style.setProperty('--time',(8+Math.random()*16)+'s');f.style.setProperty('--delay',(-Math.random()*24)+'s');qs('.snow').append(f)}}
+</script>
+</body>
+</html>
